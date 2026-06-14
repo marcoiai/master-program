@@ -2,3 +2,6 @@ target/
 .DS_Store
 .codex_write_test
 *.log
+master-program
+master_program
+run-nodem5.sh
