@@ -726,6 +726,14 @@ async fn events_with_headers(
 
 #[tokio::main]
 async fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().map(String::as_str) == Some("overlay") {
+        if let Err(error) = master_virtual_network::cli(&args[1..]) {
+            eprintln!("{error}");
+            std::process::exit(1);
+        }
+        return;
+    }
     tracing_subscriber::fmt()
         .with_max_level(Level::INFO)
         .with_env_filter(

@@ -4,3 +4,8 @@ target/
 *.log
 master-program
 master_program
+
+android/.gradle/
+android/**/build/
+android/local.properties
+*.key

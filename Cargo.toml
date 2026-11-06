@@ -10,6 +10,7 @@ name = "master_program"
 path = "src/main.rs"
 
 [dependencies]
+master-virtual-network = { path = "virtual-network" }
 axum = { version = "0.8", features = ["macros"] }
 tokio = { version = "1.45", features = ["macros", "rt-multi-thread", "signal", "fs"] }
 serde = { version = "1", features = ["derive"] }
