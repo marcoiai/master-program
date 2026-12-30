@@ -329,7 +329,7 @@ fn base_capabilities() -> Vec<Capability> {
 async fn health(State(state): State<Arc<AppState>>) -> Json<HealthResponse> {
     Json(HealthResponse {
         ok: true,
-        name: "master-program",
+        name: "master_program",
         version: env!("CARGO_PKG_VERSION"),
         started_at: started_at_rfc3339(state.started_at),
     })
@@ -356,7 +356,7 @@ async fn ping(
         kind: "core.ping.received".to_string(),
         request_id,
         timestamp: now_rfc3339(),
-        source: "master-program".to_string(),
+        source: "master_program".to_string(),
         capability: "core.ping".to_string(),
         payload,
     };
@@ -561,7 +561,7 @@ async fn update_scene_state(
         kind: "scene.state.updated".to_string(),
         request_id: Uuid::new_v4(),
         timestamp: now_rfc3339(),
-        source: "master-program".to_string(),
+        source: "master_program".to_string(),
         capability: "scene-control".to_string(),
         payload: serde_json::json!({
             "sceneState": scene_state,
@@ -669,7 +669,7 @@ async fn app_asset(
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
     // Some static middleware expects a Host header; keep it minimal.
     req.headers_mut()
-        .insert("Host", HeaderValue::from_static("master-program"));
+        .insert("Host", HeaderValue::from_static("master_program"));
 
     svc.oneshot(req).await.map_err(|_| StatusCode::NOT_FOUND)
 }
@@ -771,6 +771,7 @@ async fn main() {
     let port = std::env::var("MASTER_PROGRAM_PORT")
         .ok()
         .and_then(|v| v.parse::<u16>().ok())
+        // Own port — 1421 is the frontend server's (vite/dist); keep them separate.
         .unwrap_or(17321);
 
     let host = std::env::var("MASTER_PROGRAM_HOST")
@@ -788,7 +789,7 @@ async fn main() {
         }
     };
 
-    tracing::info!("master-program listening on http://{addr}");
+    tracing::info!("master_program listening on http://{addr}");
 
     axum::serve(listener, app)
         .with_graceful_shutdown(async {
